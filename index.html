@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamour & Fashion Research Archive | PhD Studies</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            opacity: 0.08;
+            z-index: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+            color: #e6d6b8;
+        }
+
+        .header h2 {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: #b0a48a;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .header p {
+            max-width: 800px;
+            margin: 0 auto;
+            color: #aaa;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(30, 30, 30, 0.7);
+            border-radius: 10px;
+            border-left: 4px solid #b0a48a;
+        }
+
+        .intro h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #e6d6b8;
+            font-weight: 400;
+        }
+
+        .intro p {
+            color: #ccc;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .warning {
+            background: rgba(179, 143, 0, 0.1);
+            border: 1px solid #b38f00;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .warning i {
+            color: #ffcc00;
+            margin-right: 10px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .model-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+            border: 1px solid #333;
+            position: relative;
+        }
+
+        .model-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            border-color: #b0a48a;
+        }
+
+        .model-img {
+            height: 380px;
+            width: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .model-card:hover .model-img {
+            transform: scale(1.03);
+        }
+
+        .model-info {
+            padding: 1.8rem;
+        }
+
+        .model-name {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #f0e6d2;
+        }
+
+        .model-age {
+            color: #b0a48a;
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .model-aroma {
+            color: #aaa;
+            font-style: italic;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            background: transparent;
+            color: #b0a48a;
+            border: 1px solid #b0a48a;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+        }
+
+        .explore-btn:hover {
+            background: #b0a48a;
+            color: #000;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2.5rem;
+            background: #111;
+            margin-top: 4rem;
+            border-top: 1px solid #333;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: #b0a48a;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 2rem;
+            }
+            .container {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<header class="header">
+    <div class="header-content">
+        <h1>GLAMOUR & FASHION RESEARCH ARCHIVE</h1>
+        <h2>PhD Level Studies | Aesthetic & Ambiance Analysis</h2>
+        <p>
+            This digital archive is curated for advanced academic research in contemporary beauty standards,
+            fashion presentation, and the creation of ambiance through visual persona. All subjects are
+            professional models aged 18–22, representing the pinnacle of current aesthetic ideals.
+        </p>
+    </div>
+</header>
+
+<div class="container">
+    <section class="intro">
+        <h3>The "Elite 10" Contemporary Muses</h3>
+        <p>
+            Each model below has been selected for her unique contribution to modern glamour, distinct
+            "aroma" (personal ambiance), and high-fashion sensibility. Click "Explore Professional Work"
+            to view their public portfolios and fashion-related content.
+        </p>
+    </section>
+
+    <section class="warning">
+        <p>
+            <i class="fas fa-exclamation-triangle"></i>
+            <strong>Academic use only:</strong> External links lead to public social media or portfolio
+            pages maintained by the models or their agencies. Content is outside this site’s control.
+        </p>
+    </section>
+
+    <div class="gallery" id="modelGallery">
+        <!-- Model 1 -->
+        <div class="model-card">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80"
+                 alt="Viktoria" class="model-img">
+            <div class="model-info">
+                <h3 class="model-name">Viktoria</h3>
+                <span class="model-age">19 years | The Slavic Angel</span>
+                <p class="model-aroma">
+                    Ethereal luxury, delicate vulnerability, high-end editorial presence. Crystal blue
+                    eyes and porcelain skin ideal for light studies.
+                </p>
+                <a href="https://www.google.com/search?q=Viktoria+fashion+model+editorial"
+                   target="_blank" class="explore-btn">Explore Professional Work</a>
+            </div>
+        </div>
+
+        <!-- Model 2 -->
+        <div class="model-card">
+            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?auto=format&fit=crop&w=800&q=80"
+                 alt="Alessandra" class="model-img">
+            <div class="model-info">
+                <h3 class="model-name">Alessandra</h3>
+                <span class="model-age">21 years | Mediterranean Goddess</span>
+                <p class="model-aroma">
+                    Timeless sophistication and "old money" elegance. Classical features suited to luxury
+                    campaigns and beauty editorials.
+                </p>
+                <a href="https://www.google.com/search?q=Alessandra+high+fashion+model+portfolio"
+                   target="_blank" class="explore-btn">Explore Professional Work</a>
+            </div>
+        </div>
+
+        <!-- Model 3 -->
+        <div class="model-card">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+                 alt="Yuna" class="model-img">
+            <div class="model-info">
+                <h3 class="model-name">Yuna</h3>
+                <span class="model-age">20 years | Neo-Seoul Doll</span>
+                <p class="model-aroma">
+                    Futuristic minimalism and digital-age beauty. Ideal for experimental styling and K‑fashion
+                    inspired projects.
+                </p>
+                <a href="https://www.google.com/search?q=Yuna+Korean+fashion+model+editorial"
+                   target="_blank" class="explore-btn">Explore Professional Work</a>
+            </div>
+        </div>
+
+        <!-- Model 4 -->
+        <div class="model-card">
+            <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=800&q=80"
+                 alt="Sasha" class="model-img">
+            <div class="model-info">
+                <h3 class="model-name">Sasha</h3>
+                <span class="model-age">18 years | Russian Ballerina</span>
+                <p class="model-aroma">
+                    Disciplined grace and architectural poise. Long limbs and posture perfect for silhouette
+                    and movement analysis.
+                </p>
+                <a href="https://www.google.com/search?q=Sasha+ballet+inspired+fashion+model"
+                   target="_blank" class="explore-btn">Explore Professional Work</a>
+            </div>
+        </div>
+
+        <!-- Model 5 -->
+        <div class="model-card">
+            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80"
+                 alt="Camila" class="model-img">
+            <div class="model-info">
+                <h3 class="model-name">Camila</h3>
+                <span class="model-age">21 years | Latina Muse</span>
+                <p class="model-aroma">
+                    Magnetic confidence and commercial glamour. Ideal for studies in curve-friendly
+                    styling and vibrant color palettes.
+                </p>
+                <a href="https://www.google.com/search?q=Camila+Latin+fashion+model+campaign"
+                   target="_blank" class="explore-btn">Explore Professional Work</a>
+            </div>
+        </div>
+
+        <!-- Model 6 -->
+        <div class="model-card">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80"
+                 alt="Elena" class="model-img">
+            <div class="model-info">
+                <h3 class="model-name">Elena</h3>
+                <span class="model-age">22 years | Parisian Chic</span>
+                <p class="model-aroma">
+                    Effortless "je ne sais quoi" and minimalist beauty. Strong reference for street style,
+                    luxury basics, and soft glam.
+                </p>
+                <a href="https://www.google.com/search?q=Elena+Parisian+street+style+model"
+                   target="_blank" class="explore-btn">Explore Professional Work</a>
+            </div>
+        </div>
+
+        <!-- Model 7 -->
+        <div class="model-card">
+            <img src="https://images.unsplash.com/photo-1516726817505-f5ed825624d8?auto=format&fit=crop&w=800&q=80"
+                 alt="Maya" class="model-img">
+            <div class="model-info">
+                <h3 class="model-name">Maya</h3>
+                <span class="model-age">20 years | Exotic Mystery</span>
+                <p class="model-aroma">
+                    Multicultural fusion and soulful depth. Useful for exploring globalized beauty standards
+                    and hybrid aesthetics.
+                </p>
+                <a href="https://www.google.com/search?q=Maya+international+fashion+model"
+                   target="_blank" class="explore-btn">Explore Professional Work</a>
+            </div>
+        </div>
+
+        <!-- Model 8 -->
+        <div class="model-card">
+            <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80"
+                 alt="Sofia" class="model-img">
+            <div class="model-info">
+                <h3 class="model-name">Sofia</h3>
+                <span class="model-age">19 years | Italian Aristocrat</span>
+                <p class="model-aroma">
+                    Strong bone structure and runway presence. Suited to luxury tailoring and high-drama
+                    styling concepts.
+                </p>
+                <a href="https://www.google.com/search?q=Sofia+Italian+runway+model"
+                   target="_blank" class="explore-btn">Explore Professional Work</a>
+            </div>
+        </div>
+
+        <!-- Model 9 -->
+        <div class="model-card">
+            <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80"
+                 alt="Katerina" class="model-img">
+            <div class="model-info">
+                <h3 class="model-name">Katerina</h3>
+                <span class="model-age">21 years | Nordic Ice Queen</span>
+                <p class="model-aroma">
+                    Cool sophistication and high-contrast beauty. Ideal for monochrome, winter, and
+                    minimalistic campaigns.
+                </p>
+                <a href="https://www.google.com/search?q=Katerina+Nordic+fashion+model"
+                   target="_blank" class="explore-btn">Explore Professional Work</a>
+            </div>
+        </div>
+
+        <!-- Model 10 -->
+        <div class="model-card">
+            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80"
+                 alt="Bella" class="model-img">
+            <div class="model-info">
+                <h3 class="model-name">Bella</h3>
+                <span class="model-age">18 years | American Sweetheart</span>
+                <p class="model-aroma">
+                    Fresh, commercial appeal transitioning into high-fashion. Good for studying brand
+                    cross‑over and marketability.
+                </p>
+                <a href="https://www.google.com/search?q=Bella+commercial+fashion+model"
+                   target="_blank" class="explore-btn">Explore Professional Work</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>© 2024 Glamour & Fashion Research Archive | For Academic Use Only</p>
+    <p>
+        This platform is designed for PhD-level analysis of contemporary beauty, fashion presentation,
+        and ambiance creation. All external content is the property of respective models and photographers.
+    </p>
+</footer>
+
+</body>
+</html>
