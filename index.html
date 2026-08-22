@@ -1,426 +1,2596 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Glamour & Fashion Research Archive | PhD Studies</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        body {
-            background-color: #0a0a0a;
-            color: #f5f5f5;
-            line-height: 1.6;
-        }
+<title>School Photo Gallery | 2023–2024</title>
 
-        .header {
-            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
-            padding: 2rem;
-            text-align: center;
-            border-bottom: 1px solid #333;
-            position: relative;
-            overflow: hidden;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        .header::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
-            opacity: 0.08;
-            z-index: 0;
-        }
+:root {
+    --primary: #4e73df;
+    --primary-dark: #3557b7;
+    --secondary: #764ba2;
+    --success: #1cc88a;
+    --danger: #e74a3b;
+    --dark: #1f2937;
+    --muted: #6b7280;
+    --light: #f5f7fb;
+    --white: #ffffff;
+    --border: #e5e7eb;
+    --shadow: 0 10px 30px rgba(0,0,0,.08);
+}
 
-        .header-content {
-            position: relative;
-            z-index: 1;
-        }
+body {
+    margin: 0;
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf5 100%);
+    color: var(--dark);
+    min-height: 100vh;
+}
 
-        .header h1 {
-            font-size: 2.8rem;
-            font-weight: 300;
-            letter-spacing: 3px;
-            margin-bottom: 0.5rem;
-            color: #e6d6b8;
-        }
+/* =========================
+   HEADER
+========================= */
 
-        .header h2 {
-            font-size: 1.1rem;
-            font-weight: 300;
-            color: #b0a48a;
-            letter-spacing: 1.5px;
-            margin-bottom: 1.5rem;
-        }
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 45px 20px 55px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(76,81,180,.25);
+}
 
-        .header p {
-            max-width: 800px;
-            margin: 0 auto;
-            color: #aaa;
-            font-size: 0.95rem;
-            line-height: 1.8;
-        }
+.header h1 {
+    margin: 0;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
 
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 3rem 2rem;
-        }
+.header p {
+    margin: 10px 0 0;
+    opacity: .9;
+    font-size: 16px;
+}
 
-        .intro {
-            text-align: center;
-            margin-bottom: 3rem;
-            padding: 2rem;
-            background: rgba(30, 30, 30, 0.7);
-            border-radius: 10px;
-            border-left: 4px solid #b0a48a;
-        }
+/* =========================
+   CONTAINER
+========================= */
 
-        .intro h3 {
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-            color: #e6d6b8;
-            font-weight: 400;
-        }
+.container {
+    max-width: 1400px;
+    margin: -25px auto 50px;
+    padding: 0 20px;
+    position: relative;
+}
 
-        .intro p {
-            color: #ccc;
-            max-width: 900px;
-            margin: 0 auto;
-        }
+/* =========================
+   CONTROLS
+========================= */
 
-        .warning {
-            background: rgba(179, 143, 0, 0.1);
-            border: 1px solid #b38f00;
-            border-radius: 8px;
-            padding: 1.5rem;
-            margin-bottom: 3rem;
-            text-align: center;
-        }
+.controls {
+    background: rgba(255,255,255,.95);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
 
-        .warning i {
-            color: #ffcc00;
-            margin-right: 10px;
-        }
+.search-box {
+    flex: 1;
+    min-width: 220px;
+    position: relative;
+}
 
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 2.5rem;
-            margin-top: 2rem;
-        }
+.search-box input {
+    width: 100%;
+    padding: 13px 16px 13px 44px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    font-size: 15px;
+    background: #fff;
+}
 
-        .model-card {
-            background: #1a1a1a;
-            border-radius: 12px;
-            overflow: hidden;
-            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
-            border: 1px solid #333;
-            position: relative;
-        }
+.search-box input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(78,115,223,.12);
+}
 
-        .model-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
-            border-color: #b0a48a;
-        }
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+}
 
-        .model-img {
-            height: 380px;
-            width: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.5s ease;
-        }
+.filters {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
 
-        .model-card:hover .model-img {
-            transform: scale(1.03);
-        }
+.filter-btn {
+    border: none;
+    background: #f1f3f8;
+    color: #4b5563;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .2s;
+}
 
-        .model-info {
-            padding: 1.8rem;
-        }
+.filter-btn:hover {
+    background: #e4e8f4;
+}
 
-        .model-name {
-            font-size: 1.5rem;
-            font-weight: 500;
-            margin-bottom: 0.5rem;
-            color: #f0e6d2;
-        }
+.filter-btn.active {
+    color: white;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
 
-        .model-age {
-            color: #b0a48a;
-            font-size: 0.95rem;
-            margin-bottom: 0.8rem;
-            display: block;
-        }
+/* =========================
+   TOOLBAR
+========================= */
 
-        .model-aroma {
-            color: #aaa;
-            font-style: italic;
-            margin-bottom: 1.2rem;
-            font-size: 0.95rem;
-            line-height: 1.5;
-        }
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
 
-        .explore-btn {
-            display: inline-block;
-            background: transparent;
-            color: #b0a48a;
-            border: 1px solid #b0a48a;
-            padding: 0.8rem 1.8rem;
-            border-radius: 30px;
-            text-decoration: none;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-            transition: all 0.3s ease;
-            text-align: center;
-            width: 100%;
-        }
+.result-count {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
 
-        .explore-btn:hover {
-            background: #b0a48a;
-            color: #000;
-        }
+.sort-select {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 12px;
+    background: white;
+    color: #374151;
+    outline: none;
+}
 
-        .footer {
-            text-align: center;
-            padding: 2.5rem;
-            background: #111;
-            margin-top: 4rem;
-            border-top: 1px solid #333;
-            color: #777;
-            font-size: 0.9rem;
-        }
+/* =========================
+   GRID
+========================= */
 
-        .footer a {
-            color: #b0a48a;
-            text-decoration: none;
-        }
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
 
-        @media (max-width: 768px) {
-            .header h1 {
-                font-size: 2rem;
-            }
-            .gallery {
-                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-                gap: 2rem;
-            }
-            .container {
-                padding: 2rem 1rem;
-            }
-        }
-    </style>
+/* =========================
+   CARD
+========================= */
+
+.gallery-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,.04);
+    box-shadow: var(--shadow);
+    transition: transform .22s ease, box-shadow .22s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.gallery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(0,0,0,.13);
+}
+
+/* Preview */
+
+.preview-image {
+    height: 190px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.preview-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.preview-placeholder {
+    text-align: center;
+    padding: 20px;
+}
+
+.preview-placeholder .icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+}
+
+.preview-placeholder div {
+    font-size: 13px;
+    opacity: .9;
+}
+
+.date-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(0,0,0,.68);
+    color: white;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    backdrop-filter: blur(5px);
+    z-index: 2;
+}
+
+/* =========================
+   CARD BODY
+========================= */
+
+.card-body {
+    padding: 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 750;
+    color: #202938;
+}
+
+.card-date {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.btn {
+    border: none;
+    border-radius: 9px;
+    padding: 10px 11px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-preview {
+    background: #eef2ff;
+    color: #4e73df;
+}
+
+.btn-preview:hover {
+    background: #dfe6ff;
+}
+
+.btn-open {
+    background: linear-gradient(135deg, #4e73df, #667eea);
+    color: white;
+}
+
+.btn-open:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(78,115,223,.3);
+}
+
+.btn-newtab {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.btn-newtab:hover {
+    background: #d1fae5;
+}
+
+.btn-copy {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.btn-copy:hover {
+    background: #e5e7eb;
+}
+
+/* =========================
+   NO RESULTS
+========================= */
+
+.no-results {
+    display: none;
+    background: white;
+    border-radius: 18px;
+    padding: 60px 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.no-results .icon {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.no-results h3 {
+    margin: 5px 0;
+}
+
+.no-results p {
+    color: var(--muted);
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(10,15,30,.78);
+    backdrop-filter: blur(7px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    width: min(1100px, 100%);
+    max-height: 94vh;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.35);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    padding: 15px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-title {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.close-btn {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #f3f4f6;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.close-btn:hover {
+    background: #e5e7eb;
+}
+
+.modal-content {
+    padding: 20px;
+    overflow: auto;
+    min-height: 350px;
+    max-height: 65vh;
+}
+
+/* =========================
+   LOADING
+========================= */
+
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 280px;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--muted);
+}
+
+.spinner {
+    width: 38px;
+    height: 38px;
+    border: 4px solid #e5e7eb;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================
+   THUM.IO PREVIEW
+========================= */
+
+.thum-preview-wrapper {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    background: #f3f4f6;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.thum-preview-wrapper img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/*
+    Loading screen inside preview
+*/
+
+.thum-loading {
+    min-height: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 15px;
+    color: var(--muted);
+}
+
+/* =========================
+   PREVIEW ERROR
+========================= */
+
+.preview-error {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.preview-error .icon {
+    font-size: 45px;
+}
+
+/* =========================
+   MODAL FOOTER
+========================= */
+
+.modal-footer {
+    padding: 14px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.navigation {
+    display: flex;
+    gap: 7px;
+}
+
+.nav-btn {
+    border: none;
+    background: #f3f4f6;
+    color: #374151;
+    padding: 10px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background: #e5e7eb;
+}
+
+.nav-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.footer-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   TOAST
+========================= */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #111827;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    z-index: 20000;
+    opacity: 0;
+    transition: .3s;
+    pointer-events: none;
+    font-size: 14px;
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.site-footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .header {
+        padding: 35px 15px 45px;
+    }
+
+    .container {
+        padding: 0 12px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .controls {
+        padding: 13px;
+    }
+
+    .search-box {
+        min-width: 100%;
+    }
+
+    .filters {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 2px;
+    }
+
+    .filter-btn {
+        flex: 0 0 auto;
+    }
+
+    .modal {
+        padding: 8px;
+    }
+
+    .modal-box {
+        border-radius: 14px;
+    }
+
+    .modal-content {
+        max-height: 62vh;
+    }
+
+    .modal-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .navigation,
+    .footer-actions {
+        width: 100%;
+    }
+
+    .navigation .nav-btn,
+    .footer-actions .btn {
+        flex: 1;
+    }
+
+}
+</style>
 </head>
+
 <body>
+
 <header class="header">
-    <div class="header-content">
-        <h1>GLAMOUR & FASHION RESEARCH ARCHIVE</h1>
-        <h2>PhD Level Studies | Aesthetic & Ambiance Analysis</h2>
-        <p>
-            This digital archive is curated for advanced academic research in contemporary beauty standards,
-            fashion presentation, and the creation of ambiance through visual persona. All subjects are
-            professional models aged 18–22, representing the pinnacle of current aesthetic ideals.
-        </p>
-    </div>
+
+    <h1>📸 School Photo Gallery</h1>
+
+    <p>
+        Academic Year 2023–2024
+    </p>
+
 </header>
 
-<div class="container">
-    <section class="intro">
-        <h3>The "Elite 10" Contemporary Muses</h3>
-        <p>
-            Each model below has been selected for her unique contribution to modern glamour, distinct
-            "aroma" (personal ambiance), and high-fashion sensibility. Click "Explore Professional Work"
-            to view their public portfolios and fashion-related content.
-        </p>
+
+<main class="container">
+
+    <section class="controls">
+
+        <div class="search-box">
+
+            <span class="search-icon">🔍</span>
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search date or gallery..."
+                autocomplete="off"
+            >
+
+        </div>
+
+
+        <div class="filters">
+
+            <button
+                class="filter-btn active"
+                data-month="all">
+                All
+            </button>
+
+            <button
+                class="filter-btn"
+                data-month="11">
+                November
+            </button>
+
+            <button
+                class="filter-btn"
+                data-month="12">
+                December
+            </button>
+
+            <button
+                class="filter-btn"
+                data-month="01">
+                January
+            </button>
+
+            <button
+                class="filter-btn"
+                data-month="02">
+                February
+            </button>
+
+        </div>
+
     </section>
 
-    <section class="warning">
-        <p>
-            <i class="fas fa-exclamation-triangle"></i>
-            <strong>Academic use only:</strong> External links lead to public social media or portfolio
-            pages maintained by the models or their agencies. Content is outside this site’s control.
-        </p>
-    </section>
 
-    <div class="gallery" id="modelGallery">
-        <!-- Model 1 -->
-        <div class="model-card">
-            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80"
-                 alt="Viktoria" class="model-img">
-            <div class="model-info">
-                <h3 class="model-name">Viktoria</h3>
-                <span class="model-age">19 years | The Slavic Angel</span>
-                <p class="model-aroma">
-                    Ethereal luxury, delicate vulnerability, high-end editorial presence. Crystal blue
-                    eyes and porcelain skin ideal for light studies.
-                </p>
-                <a href="https://www.google.com/search?q=Viktoria+fashion+model+editorial"
-                   target="_blank" class="explore-btn">Explore Professional Work</a>
-            </div>
+    <div class="toolbar">
+
+        <div
+            class="result-count"
+            id="resultCount">
+            Loading galleries...
         </div>
 
-        <!-- Model 2 -->
-        <div class="model-card">
-            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?auto=format&fit=crop&w=800&q=80"
-                 alt="Alessandra" class="model-img">
-            <div class="model-info">
-                <h3 class="model-name">Alessandra</h3>
-                <span class="model-age">21 years | Mediterranean Goddess</span>
-                <p class="model-aroma">
-                    Timeless sophistication and "old money" elegance. Classical features suited to luxury
-                    campaigns and beauty editorials.
-                </p>
-                <a href="https://www.google.com/search?q=Alessandra+high+fashion+model+portfolio"
-                   target="_blank" class="explore-btn">Explore Professional Work</a>
-            </div>
-        </div>
 
-        <!-- Model 3 -->
-        <div class="model-card">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
-                 alt="Yuna" class="model-img">
-            <div class="model-info">
-                <h3 class="model-name">Yuna</h3>
-                <span class="model-age">20 years | Neo-Seoul Doll</span>
-                <p class="model-aroma">
-                    Futuristic minimalism and digital-age beauty. Ideal for experimental styling and K‑fashion
-                    inspired projects.
-                </p>
-                <a href="https://www.google.com/search?q=Yuna+Korean+fashion+model+editorial"
-                   target="_blank" class="explore-btn">Explore Professional Work</a>
-            </div>
-        </div>
+        <select
+            id="sortSelect"
+            class="sort-select">
 
-        <!-- Model 4 -->
-        <div class="model-card">
-            <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=800&q=80"
-                 alt="Sasha" class="model-img">
-            <div class="model-info">
-                <h3 class="model-name">Sasha</h3>
-                <span class="model-age">18 years | Russian Ballerina</span>
-                <p class="model-aroma">
-                    Disciplined grace and architectural poise. Long limbs and posture perfect for silhouette
-                    and movement analysis.
-                </p>
-                <a href="https://www.google.com/search?q=Sasha+ballet+inspired+fashion+model"
-                   target="_blank" class="explore-btn">Explore Professional Work</a>
-            </div>
-        </div>
+            <option value="newest">
+                Newest First
+            </option>
 
-        <!-- Model 5 -->
-        <div class="model-card">
-            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80"
-                 alt="Camila" class="model-img">
-            <div class="model-info">
-                <h3 class="model-name">Camila</h3>
-                <span class="model-age">21 years | Latina Muse</span>
-                <p class="model-aroma">
-                    Magnetic confidence and commercial glamour. Ideal for studies in curve-friendly
-                    styling and vibrant color palettes.
-                </p>
-                <a href="https://www.google.com/search?q=Camila+Latin+fashion+model+campaign"
-                   target="_blank" class="explore-btn">Explore Professional Work</a>
-            </div>
-        </div>
+            <option value="oldest">
+                Oldest First
+            </option>
 
-        <!-- Model 6 -->
-        <div class="model-card">
-            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80"
-                 alt="Elena" class="model-img">
-            <div class="model-info">
-                <h3 class="model-name">Elena</h3>
-                <span class="model-age">22 years | Parisian Chic</span>
-                <p class="model-aroma">
-                    Effortless "je ne sais quoi" and minimalist beauty. Strong reference for street style,
-                    luxury basics, and soft glam.
-                </p>
-                <a href="https://www.google.com/search?q=Elena+Parisian+street+style+model"
-                   target="_blank" class="explore-btn">Explore Professional Work</a>
-            </div>
-        </div>
+        </select>
 
-        <!-- Model 7 -->
-        <div class="model-card">
-            <img src="https://images.unsplash.com/photo-1516726817505-f5ed825624d8?auto=format&fit=crop&w=800&q=80"
-                 alt="Maya" class="model-img">
-            <div class="model-info">
-                <h3 class="model-name">Maya</h3>
-                <span class="model-age">20 years | Exotic Mystery</span>
-                <p class="model-aroma">
-                    Multicultural fusion and soulful depth. Useful for exploring globalized beauty standards
-                    and hybrid aesthetics.
-                </p>
-                <a href="https://www.google.com/search?q=Maya+international+fashion+model"
-                   target="_blank" class="explore-btn">Explore Professional Work</a>
-            </div>
-        </div>
-
-        <!-- Model 8 -->
-        <div class="model-card">
-            <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80"
-                 alt="Sofia" class="model-img">
-            <div class="model-info">
-                <h3 class="model-name">Sofia</h3>
-                <span class="model-age">19 years | Italian Aristocrat</span>
-                <p class="model-aroma">
-                    Strong bone structure and runway presence. Suited to luxury tailoring and high-drama
-                    styling concepts.
-                </p>
-                <a href="https://www.google.com/search?q=Sofia+Italian+runway+model"
-                   target="_blank" class="explore-btn">Explore Professional Work</a>
-            </div>
-        </div>
-
-        <!-- Model 9 -->
-        <div class="model-card">
-            <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80"
-                 alt="Katerina" class="model-img">
-            <div class="model-info">
-                <h3 class="model-name">Katerina</h3>
-                <span class="model-age">21 years | Nordic Ice Queen</span>
-                <p class="model-aroma">
-                    Cool sophistication and high-contrast beauty. Ideal for monochrome, winter, and
-                    minimalistic campaigns.
-                </p>
-                <a href="https://www.google.com/search?q=Katerina+Nordic+fashion+model"
-                   target="_blank" class="explore-btn">Explore Professional Work</a>
-            </div>
-        </div>
-
-        <!-- Model 10 -->
-        <div class="model-card">
-            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80"
-                 alt="Bella" class="model-img">
-            <div class="model-info">
-                <h3 class="model-name">Bella</h3>
-                <span class="model-age">18 years | American Sweetheart</span>
-                <p class="model-aroma">
-                    Fresh, commercial appeal transitioning into high-fashion. Good for studying brand
-                    cross‑over and marketability.
-                </p>
-                <a href="https://www.google.com/search?q=Bella+commercial+fashion+model"
-                   target="_blank" class="explore-btn">Explore Professional Work</a>
-            </div>
-        </div>
     </div>
+
+
+    <section
+        id="galleryGrid"
+        class="gallery-grid">
+    </section>
+
+
+    <section
+        id="noResults"
+        class="no-results">
+
+        <div class="icon">
+            🔎
+        </div>
+
+        <h3>
+            No galleries found
+        </h3>
+
+        <p>
+            Try another date or month.
+        </p>
+
+    </section>
+
+</main>
+
+
+<footer class="site-footer">
+
+    School Photo Gallery © 2023–2024
+
+</footer>
+
+
+<!-- =========================================================
+     PREVIEW MODAL
+========================================================= -->
+
+<div
+    id="previewModal"
+    class="modal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div
+                id="modalTitle"
+                class="modal-title">
+                Photo Gallery
+            </div>
+
+            <button
+                id="closeModal"
+                class="close-btn"
+                aria-label="Close">
+                ×
+            </button>
+
+        </div>
+
+
+        <div
+            id="modalContent"
+            class="modal-content">
+
+            <div class="loading">
+
+                <div class="spinner"></div>
+
+                <div>
+                    Loading preview...
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-footer">
+
+            <div class="navigation">
+
+                <button
+                    id="firstBtn"
+                    class="nav-btn">
+                    ⏮ First
+                </button>
+
+                <button
+                    id="prevBtn"
+                    class="nav-btn">
+                    ◀ Previous
+                </button>
+
+                <button
+                    id="nextBtn"
+                    class="nav-btn">
+                    Next ▶
+                </button>
+
+                <button
+                    id="lastBtn"
+                    class="nav-btn">
+                    Last ⏭
+                </button>
+
+            </div>
+
+
+            <div class="footer-actions">
+
+                <button
+                    id="copyBtn"
+                    class="btn btn-copy">
+                    📋 Copy Link
+                </button>
+
+                <a
+                    id="openBtn"
+                    class="btn btn-open"
+                    href="#"
+                    target="_self">
+                    🔗 Open Gallery
+                </a>
+
+                <a
+                    id="newTabBtn"
+                    class="btn btn-newtab"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    ↗ New Tab
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
 
-<footer class="footer">
-    <p>© 2024 Glamour & Fashion Research Archive | For Academic Use Only</p>
-    <p>
-        This platform is designed for PhD-level analysis of contemporary beauty, fashion presentation,
-        and ambiance creation. All external content is the property of respective models and photographers.
-    </p>
-</footer>
+
+<div
+    id="toast"
+    class="toast">
+</div>
+
+
+<script>
+
+/* ============================================================
+   CONFIGURATION
+============================================================ */
+
+/*
+    YOUR TELEGRAPH URL FORMAT:
+
+    https://telegra.ph/Photo-Gallary-11-01
+    https://telegra.ph/Photo-Gallary-11-02
+    ...
+    https://telegra.ph/Photo-Gallary-02-28
+*/
+
+const START_DATE = "2023-11-01";
+
+const END_DATE = "2024-02-28";
+
+const TELEGRAPH_BASE =
+    "https://telegra.ph/Check-her--Private--Photos-";
+
+
+/*
+    THUM.IO CONFIGURATION
+
+    This is the important new part.
+
+    Thum.io will take a screenshot of the
+    Telegraph page and return it as an image.
+*/
+
+const THUM_IO_BASE =
+    "https://image.thum.io/get/";
+
+
+/*
+    Screenshot width.
+
+    1200 is good for desktop.
+*/
+
+const THUM_WIDTH = 1200;
+
+
+/*
+    Screenshot height.
+
+    Increase this if your Telegraph pages
+    contain very long galleries.
+*/
+
+const THUM_CROP = 8000;
+
+
+/*
+    TRUE:
+
+    Generate every date between START_DATE
+    and END_DATE.
+
+    FALSE:
+
+    Use only dates listed in availableDates.
+*/
+
+const generateAllDates = true;
+
+
+const availableDates = [
+
+    /*
+        Example:
+
+        "2024-02-28",
+        "2024-02-27",
+        "2024-02-25"
+
+    */
+
+];
+
+
+/* ============================================================
+   DATE FUNCTIONS
+============================================================ */
+
+function pad(number) {
+
+    return String(number).padStart(2, "0");
+
+}
+
+
+function parseDate(dateString) {
+
+    return new Date(
+        dateString + "T00:00:00"
+    );
+
+}
+
+
+function formatTelegraphDate(dateString) {
+
+    const date =
+        parseDate(dateString);
+
+    return (
+        pad(date.getMonth() + 1) +
+        "-" +
+        pad(date.getDate())
+    );
+
+}
+
+
+function formatDisplayDate(dateString) {
+
+    return new Intl.DateTimeFormat(
+        "en-GB",
+        {
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        }
+    ).format(
+        parseDate(dateString)
+    );
+
+}
+
+
+function formatShortDate(dateString) {
+
+    return new Intl.DateTimeFormat(
+        "en-US",
+        {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        }
+    ).format(
+        parseDate(dateString)
+    );
+
+}
+
+
+function getMonthNumber(dateString) {
+
+    const date =
+        parseDate(dateString);
+
+    return pad(
+        date.getMonth() + 1
+    );
+
+}
+
+
+/* ============================================================
+   CREATE DATE LIST
+============================================================ */
+
+function createDateList() {
+
+    if (!generateAllDates) {
+
+        return [...availableDates];
+
+    }
+
+
+    const dates = [];
+
+    let current =
+        parseDate(START_DATE);
+
+    const end =
+        parseDate(END_DATE);
+
+
+    while (current <= end) {
+
+        const year =
+            current.getFullYear();
+
+        const month =
+            pad(current.getMonth() + 1);
+
+        const day =
+            pad(current.getDate());
+
+
+        dates.push(
+            `${year}-${month}-${day}`
+        );
+
+
+        current.setDate(
+            current.getDate() + 1
+        );
+
+    }
+
+
+    return dates;
+
+}
+
+
+/* ============================================================
+   GALLERY DATA
+============================================================ */
+
+let galleries =
+    createDateList().map(
+        (dateString, index) => {
+
+            const telegraphDate =
+                formatTelegraphDate(
+                    dateString
+                );
+
+
+            return {
+
+                id: index,
+
+                date: dateString,
+
+                displayDate:
+                    formatDisplayDate(
+                        dateString
+                    ),
+
+                month:
+                    getMonthNumber(
+                        dateString
+                    ),
+
+                title:
+                    "Photo Gallery",
+
+                url:
+                    TELEGRAPH_BASE +
+                    telegraphDate,
+
+                previewImage:
+                    null,
+
+                previewLoaded:
+                    false,
+
+                loading:
+                    false
+
+            };
+
+        }
+    );
+
+
+/* ============================================================
+   STATE
+============================================================ */
+
+let currentMonth = "all";
+
+let currentSearch = "";
+
+let currentSort = "newest";
+
+let currentGalleryIndex = -1;
+
+let toastTimer = null;
+
+
+/* ============================================================
+   DOM
+============================================================ */
+
+const galleryGrid =
+    document.getElementById(
+        "galleryGrid"
+    );
+
+const noResults =
+    document.getElementById(
+        "noResults"
+    );
+
+const resultCount =
+    document.getElementById(
+        "resultCount"
+    );
+
+const searchInput =
+    document.getElementById(
+        "searchInput"
+    );
+
+const sortSelect =
+    document.getElementById(
+        "sortSelect"
+    );
+
+const previewModal =
+    document.getElementById(
+        "previewModal"
+    );
+
+const modalTitle =
+    document.getElementById(
+        "modalTitle"
+    );
+
+const modalContent =
+    document.getElementById(
+        "modalContent"
+    );
+
+const closeModal =
+    document.getElementById(
+        "closeModal"
+    );
+
+const prevBtn =
+    document.getElementById(
+        "prevBtn"
+    );
+
+const nextBtn =
+    document.getElementById(
+        "nextBtn"
+    );
+
+const firstBtn =
+    document.getElementById(
+        "firstBtn"
+    );
+
+const lastBtn =
+    document.getElementById(
+        "lastBtn"
+    );
+
+const copyBtn =
+    document.getElementById(
+        "copyBtn"
+    );
+
+const openBtn =
+    document.getElementById(
+        "openBtn"
+    );
+
+const newTabBtn =
+    document.getElementById(
+        "newTabBtn"
+    );
+
+const toast =
+    document.getElementById(
+        "toast"
+    );
+
+
+/* ============================================================
+   THUM.IO URL
+============================================================ */
+
+function createThumUrl(telegraphUrl) {
+
+    /*
+        Example generated URL:
+
+        https://image.thum.io/get/
+        width/1200/
+        crop/8000/
+        noanimate/
+        https://telegra.ph/Photo-Gallary-02-28
+    */
+
+    return (
+        THUM_IO_BASE +
+        "width/" +
+        THUM_WIDTH +
+        "/crop/" +
+        THUM_CROP +
+        "/noanimate/" +
+        telegraphUrl
+    );
+
+}
+
+
+/* ============================================================
+   FILTER
+============================================================ */
+
+function getFilteredGalleries() {
+
+    let filtered =
+        [...galleries];
+
+
+    if (currentMonth !== "all") {
+
+        filtered =
+            filtered.filter(
+                gallery =>
+                    gallery.month === currentMonth
+            );
+
+    }
+
+
+    if (currentSearch) {
+
+        const search =
+            currentSearch.toLowerCase();
+
+
+        filtered =
+            filtered.filter(
+                gallery =>
+
+                    gallery.title
+                        .toLowerCase()
+                        .includes(search)
+
+                    ||
+
+                    gallery.displayDate
+                        .toLowerCase()
+                        .includes(search)
+
+                    ||
+
+                    gallery.url
+                        .toLowerCase()
+                        .includes(search)
+
+            );
+
+    }
+
+
+    filtered.sort(
+        (a, b) => {
+
+            if (currentSort === "newest") {
+
+                return b.date.localeCompare(
+                    a.date
+                );
+
+            }
+
+            return a.date.localeCompare(
+                b.date
+            );
+
+        }
+    );
+
+
+    return filtered;
+
+}
+
+
+/* ============================================================
+   RENDER GRID
+============================================================ */
+
+function renderGrid() {
+
+    const filtered =
+        getFilteredGalleries();
+
+
+    galleryGrid.innerHTML = "";
+
+
+    resultCount.textContent =
+        `${filtered.length} ${
+            filtered.length === 1
+                ? "gallery"
+                : "galleries"
+        } found`;
+
+
+    if (!filtered.length) {
+
+        noResults.style.display =
+            "block";
+
+        return;
+
+    }
+
+
+    noResults.style.display =
+        "none";
+
+
+    filtered.forEach(
+        gallery => {
+
+            const card =
+                document.createElement(
+                    "article"
+                );
+
+
+            card.className =
+                "gallery-card";
+
+
+            let previewHTML = `
+
+                <div class="preview-placeholder">
+
+                    <div class="icon">
+                        📸
+                    </div>
+
+                    <div>
+                        Loading preview...
+                    </div>
+
+                </div>
+
+            `;
+
+
+            if (gallery.previewImage) {
+
+                previewHTML = `
+
+                    <img
+                        src="${escapeAttribute(
+                            gallery.previewImage
+                        )}"
+                        alt="Photo Gallery"
+                        loading="lazy"
+                    >
+
+                `;
+
+            }
+
+
+            card.innerHTML = `
+
+                <div class="preview-image">
+
+                    <div class="date-badge">
+                        ${formatShortDate(
+                            gallery.date
+                        )}
+                    </div>
+
+                    ${previewHTML}
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <h3 class="card-title">
+                        Photo Gallery
+                    </h3>
+
+                    <div class="card-date">
+                        📅 ${gallery.displayDate}
+                    </div>
+
+
+                    <div class="card-actions">
+
+                        <button
+                            class="btn btn-preview"
+                            data-preview-id="${gallery.id}">
+
+                            👁 Preview
+
+                        </button>
+
+
+                        <a
+                            class="btn btn-open"
+                            href="${gallery.url}"
+                            target="_self">
+
+                            🔗 Open
+
+                        </a>
+
+
+                        <a
+                            class="btn btn-newtab"
+                            href="${gallery.url}"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            ↗ New Tab
+
+                        </a>
+
+
+                        <button
+                            class="btn btn-copy"
+                            data-copy-url="${gallery.url}">
+
+                            📋 Copy Link
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            const previewButton =
+                card.querySelector(
+                    "[data-preview-id]"
+                );
+
+
+            previewButton.addEventListener(
+                "click",
+                () => {
+
+                    openPreview(
+                        gallery.id
+                    );
+
+                }
+            );
+
+
+            const copyButton =
+                card.querySelector(
+                    "[data-copy-url]"
+                );
+
+
+            copyButton.addEventListener(
+                "click",
+                () => {
+
+                    copyGalleryLink(
+                        gallery.url
+                    );
+
+                }
+            );
+
+
+            galleryGrid.appendChild(
+                card
+            );
+
+        }
+    );
+
+}
+
+
+/* ============================================================
+   ESCAPE ATTRIBUTE
+============================================================ */
+
+function escapeAttribute(value) {
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+}
+
+
+/* ============================================================
+   OPEN PREVIEW
+============================================================ */
+
+async function openPreview(
+    id,
+    pushHistory = true
+) {
+
+    const index =
+        galleries.findIndex(
+            gallery =>
+                gallery.id === id
+        );
+
+
+    if (index === -1) {
+        return;
+    }
+
+
+    currentGalleryIndex =
+        index;
+
+
+    const gallery =
+        galleries[index];
+
+
+    modalTitle.textContent =
+        `${gallery.title} — ${gallery.displayDate}`;
+
+
+    openBtn.href =
+        gallery.url;
+
+
+    newTabBtn.href =
+        gallery.url;
+
+
+    previewModal.classList.add(
+        "show"
+    );
+
+
+    document.body.style.overflow =
+        "hidden";
+
+
+    updateNavigation();
+
+
+    if (pushHistory) {
+
+        history.pushState(
+            {
+                galleryId: id
+            },
+            "",
+            "#gallery-" + id
+        );
+
+    }
+
+
+    /*
+        If already loaded,
+        immediately show cached image.
+    */
+
+    if (gallery.previewLoaded) {
+
+        renderThumPreview(
+            gallery
+        );
+
+        return;
+
+    }
+
+
+    /*
+        Show loading
+    */
+
+    modalContent.innerHTML = `
+
+        <div class="thum-loading">
+
+            <div class="spinner"></div>
+
+            <div>
+                Generating Telegraph preview...
+            </div>
+
+        </div>
+
+    `;
+
+
+    await loadThumPreview(
+        gallery
+    );
+
+}
+
+
+/* ============================================================
+   LOAD THUM.IO PREVIEW
+============================================================ */
+
+async function loadThumPreview(
+    gallery
+) {
+
+    if (gallery.loading) {
+        return;
+    }
+
+
+    gallery.loading = true;
+
+
+    const imageUrl =
+        createThumUrl(
+            gallery.url
+        );
+
+
+    /*
+        We don't use fetch() here.
+
+        We simply create an <img>.
+
+        This is important because the
+        browser does not need to fetch
+        the image using JavaScript/CORS.
+    */
+
+    const image =
+        new Image();
+
+
+    image.onload =
+        function() {
+
+            gallery.previewImage =
+                imageUrl;
+
+            gallery.previewLoaded =
+                true;
+
+            gallery.loading =
+                false;
+
+
+            renderThumPreview(
+                gallery
+            );
+
+
+            /*
+                Update the card thumbnail.
+            */
+
+            updateCardImage(
+                gallery
+            );
+
+        };
+
+
+    image.onerror =
+        function() {
+
+            gallery.loading =
+                false;
+
+
+            renderThumError(
+                gallery
+            );
+
+        };
+
+
+    image.src =
+        imageUrl;
+
+}
+
+
+/* ============================================================
+   RENDER THUM.IO PREVIEW
+============================================================ */
+
+function renderThumPreview(
+    gallery
+) {
+
+    modalContent.innerHTML = `
+
+        <div class="thum-preview-wrapper">
+
+            <img
+                src="${escapeAttribute(
+                    gallery.previewImage
+                )}"
+                alt="Telegraph Gallery Preview"
+            >
+
+        </div>
+
+    `;
+
+}
+
+
+/* ============================================================
+   THUM.IO ERROR
+============================================================ */
+
+function renderThumError(
+    gallery
+) {
+
+    modalContent.innerHTML = `
+
+        <div class="preview-error">
+
+            <div class="icon">
+                📸
+            </div>
+
+            <h3>
+                Preview could not be generated
+            </h3>
+
+            <p>
+                Thum.io was unable to generate a
+                screenshot for this Telegraph page.
+            </p>
+
+            <br>
+
+            <a
+                href="${gallery.url}"
+                target="_self"
+                class="btn btn-open">
+
+                🔗 Open Gallery
+
+            </a>
+
+            &nbsp;
+
+            <a
+                href="${gallery.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-newtab">
+
+                ↗ Open New Tab
+
+            </a>
+
+        </div>
+
+    `;
+
+}
+
+
+/* ============================================================
+   UPDATE CARD IMAGE
+============================================================ */
+
+function updateCardImage(
+    gallery
+) {
+
+    if (!gallery.previewImage) {
+        return;
+    }
+
+
+    const cards =
+        document.querySelectorAll(
+            ".gallery-card"
+        );
+
+
+    cards.forEach(
+        card => {
+
+            const button =
+                card.querySelector(
+                    "[data-preview-id]"
+                );
+
+
+            if (!button) {
+                return;
+            }
+
+
+            if (
+                Number(
+                    button.dataset.previewId
+                ) !== gallery.id
+            ) {
+
+                return;
+
+            }
+
+
+            const preview =
+                card.querySelector(
+                    ".preview-image"
+                );
+
+
+            if (!preview) {
+                return;
+            }
+
+
+            const old =
+                preview.querySelector(
+                    ".preview-placeholder"
+                );
+
+
+            if (old) {
+                old.remove();
+            }
+
+
+            let img =
+                preview.querySelector(
+                    "img"
+                );
+
+
+            if (!img) {
+
+                img =
+                    document.createElement(
+                        "img"
+                    );
+
+                preview.appendChild(
+                    img
+                );
+
+            }
+
+
+            img.src =
+                gallery.previewImage;
+
+            img.alt =
+                "Photo Gallery";
+
+            img.loading =
+                "lazy";
+
+        }
+    );
+
+}
+
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+
+function updateNavigation() {
+
+    prevBtn.disabled =
+        currentGalleryIndex <= 0;
+
+    firstBtn.disabled =
+        currentGalleryIndex <= 0;
+
+    nextBtn.disabled =
+        currentGalleryIndex >=
+        galleries.length - 1;
+
+    lastBtn.disabled =
+        currentGalleryIndex >=
+        galleries.length - 1;
+
+}
+
+
+/* ============================================================
+   PREVIOUS
+============================================================ */
+
+function goPrevious() {
+
+    if (
+        currentGalleryIndex <= 0
+    ) {
+
+        return;
+
+    }
+
+
+    openPreview(
+        galleries[
+            currentGalleryIndex - 1
+        ].id
+    );
+
+}
+
+
+/* ============================================================
+   NEXT
+============================================================ */
+
+function goNext() {
+
+    if (
+        currentGalleryIndex >=
+        galleries.length - 1
+    ) {
+
+        return;
+
+    }
+
+
+    openPreview(
+        galleries[
+            currentGalleryIndex + 1
+        ].id
+    );
+
+}
+
+
+/* ============================================================
+   FIRST
+============================================================ */
+
+function goFirst() {
+
+    if (!galleries.length) {
+        return;
+    }
+
+
+    openPreview(
+        galleries[0].id
+    );
+
+}
+
+
+/* ============================================================
+   LAST
+============================================================ */
+
+function goLast() {
+
+    if (!galleries.length) {
+        return;
+    }
+
+
+    openPreview(
+        galleries[
+            galleries.length - 1
+        ].id
+    );
+
+}
+
+
+/* ============================================================
+   CLOSE
+============================================================ */
+
+function closePreview(
+    removeHistory = true
+) {
+
+    previewModal.classList.remove(
+        "show"
+    );
+
+
+    document.body.style.overflow =
+        "";
+
+
+    if (
+        removeHistory &&
+        location.hash
+    ) {
+
+        history.pushState(
+            {},
+            "",
+            window.location.pathname +
+            window.location.search
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   COPY LINK
+============================================================ */
+
+async function copyGalleryLink(
+    url
+) {
+
+    try {
+
+        if (
+            navigator.clipboard &&
+            window.isSecureContext
+        ) {
+
+            await navigator.clipboard.writeText(
+                url
+            );
+
+        }
+        else {
+
+            const input =
+                document.createElement(
+                    "input"
+                );
+
+
+            input.value =
+                url;
+
+
+            document.body.appendChild(
+                input
+            );
+
+
+            input.select();
+
+
+            document.execCommand(
+                "copy"
+            );
+
+
+            input.remove();
+
+        }
+
+
+        showToast(
+            "Gallery link copied!"
+        );
+
+    }
+    catch (error) {
+
+        showToast(
+            "Could not copy link."
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   TOAST
+============================================================ */
+
+function showToast(
+    message
+) {
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            () => {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            2200
+        );
+
+}
+
+
+/* ============================================================
+   SEARCH
+============================================================ */
+
+searchInput.addEventListener(
+    "input",
+    function() {
+
+        currentSearch =
+            this.value.trim();
+
+
+        renderGrid();
+
+    }
+);
+
+
+/* ============================================================
+   MONTH FILTER
+============================================================ */
+
+document.querySelectorAll(
+    ".filter-btn"
+).forEach(
+    button => {
+
+        button.addEventListener(
+            "click",
+            function() {
+
+                document
+                    .querySelectorAll(
+                        ".filter-btn"
+                    )
+                    .forEach(
+                        btn =>
+                            btn.classList.remove(
+                                "active"
+                            )
+                    );
+
+
+                this.classList.add(
+                    "active"
+                );
+
+
+                currentMonth =
+                    this.dataset.month;
+
+
+                renderGrid();
+
+            }
+        );
+
+    }
+);
+
+
+/* ============================================================
+   SORT
+============================================================ */
+
+sortSelect.addEventListener(
+    "change",
+    function() {
+
+        currentSort =
+            this.value;
+
+
+        renderGrid();
+
+    }
+);
+
+
+/* ============================================================
+   MODAL BUTTONS
+============================================================ */
+
+closeModal.addEventListener(
+    "click",
+    () => closePreview()
+);
+
+
+prevBtn.addEventListener(
+    "click",
+    goPrevious
+);
+
+
+nextBtn.addEventListener(
+    "click",
+    goNext
+);
+
+
+firstBtn.addEventListener(
+    "click",
+    goFirst
+);
+
+
+lastBtn.addEventListener(
+    "click",
+    goLast
+);
+
+
+copyBtn.addEventListener(
+    "click",
+    function() {
+
+        if (
+            currentGalleryIndex >= 0
+        ) {
+
+            copyGalleryLink(
+                galleries[
+                    currentGalleryIndex
+                ].url
+            );
+
+        }
+
+    }
+);
+
+
+/* ============================================================
+   CLICK OUTSIDE
+============================================================ */
+
+previewModal.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target ===
+            previewModal
+        ) {
+
+            closePreview();
+
+        }
+
+    }
+);
+
+
+/* ============================================================
+   KEYBOARD
+============================================================ */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            !previewModal.classList.contains(
+                "show"
+            )
+        ) {
+
+            return;
+
+        }
+
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            closePreview();
+
+            return;
+
+        }
+
+
+        if (
+            event.key === "ArrowLeft"
+        ) {
+
+            goPrevious();
+
+        }
+
+
+        if (
+            event.key === "ArrowRight"
+        ) {
+
+            goNext();
+
+        }
+
+    }
+);
+
+
+/* ============================================================
+   BROWSER BACK / FORWARD
+============================================================ */
+
+window.addEventListener(
+    "popstate",
+    function() {
+
+        const hash =
+            window.location.hash;
+
+
+        if (
+            hash.startsWith(
+                "#gallery-"
+            )
+        ) {
+
+            const id =
+                Number(
+                    hash.replace(
+                        "#gallery-",
+                        ""
+                    )
+                );
+
+
+            if (
+                galleries.some(
+                    gallery =>
+                        gallery.id === id
+                )
+            ) {
+
+                openPreview(
+                    id,
+                    false
+                );
+
+            }
+
+        }
+        else {
+
+            closePreview(
+                false
+            );
+
+        }
+
+    }
+);
+
+
+/* ============================================================
+   INITIAL HASH
+============================================================ */
+
+function loadHashGallery() {
+
+    const hash =
+        window.location.hash;
+
+
+    if (
+        !hash.startsWith(
+            "#gallery-"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    const id =
+        Number(
+            hash.replace(
+                "#gallery-",
+                ""
+            )
+        );
+
+
+    if (
+        galleries.some(
+            gallery =>
+                gallery.id === id
+        )
+    ) {
+
+        openPreview(
+            id,
+            false
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   PREFETCH THUM.IO PREVIEWS
+============================================================ */
+
+/*
+    Load the newest 6 thumbnails in the background.
+
+    This means when you first see the page,
+    some card previews will already be available.
+*/
+
+function prefetchPreviews() {
+
+    const list =
+        [...galleries]
+            .sort(
+                (a, b) =>
+                    b.date.localeCompare(
+                        a.date
+                    )
+            )
+            .slice(
+                0,
+                6
+            );
+
+
+    list.forEach(
+        gallery => {
+
+            if (
+                gallery.previewLoaded ||
+                gallery.loading
+            ) {
+
+                return;
+
+            }
+
+
+            loadThumPreview(
+                gallery
+            );
+
+        }
+    );
+
+}
+
+
+/* ============================================================
+   INITIAL RENDER
+============================================================ */
+
+renderGrid();
+
+
+loadHashGallery();
+
+
+/*
+    Give the UI time to render first,
+    then start loading screenshots.
+*/
+
+setTimeout(
+    prefetchPreviews,
+    700
+);
+
+</script>
 
 </body>
 </html>
